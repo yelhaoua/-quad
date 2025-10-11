@@ -2,35 +2,23 @@ package main
 import "fmt"
 
 func QuadA(x,y int) {
-	for i := 1 ; i <= y ; i++ {
-		if i == 1 || i == y {
-			fmt.Printf("O")
-		}else {
-			fmt.Printf("|")
-		}
-
-
-		for j := 1 ; j <= y ; j++ {
-			if i != 2{
-
-				fmt.Printf("-")
-			}else {
+	for i := 0 ; i <y; i++ {
+		for j := 0 ; j < x ; j++ {
+			if i == 0 && j == 0 || i == 0 && j == x-1 || i == y -1 && j == 0 || i == y -1 && j == x-1 {
+				fmt.Printf("O")
+			}else if i > 0 && i < y -1 && j > 0 && j < x-1{
 				fmt.Printf(" ")
+			}else if i > 0 && i < y -1 {
+				fmt.Printf("|")
 
+			}else if i >= 0  && i <= y - 1 && j >= 0  && j <= x-1{
+				fmt.Printf("-")
 			}
-		
-
-			
-		}
-		if i == 1 || i == y {
-			fmt.Printf("O")
-		}else {
-			fmt.Printf("|")
 		}
 		fmt.Printf("\n")
 	}
 }
 
 func main() {
-	QuadA(5,1)
+	QuadA(6,1)
 }
