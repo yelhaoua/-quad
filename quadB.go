@@ -1,23 +1,28 @@
-package main
+package piscine
 
-import (
-	"github.com/01-edu/z01"
-)
+import "github.com/01-edu/z01"
 
 func QuadB(x, y int) {
-	for i := 0; i < y; i++ {
-		for j := 0; j < x; j++ {
-			if i == 0 && j == 0 {
-				z01.PrintRune('/')
-			} else if i == 0 && j == x-1 {
-				z01.PrintRune('\\')
-			} else if i == y-1 && j == 0 {
-				z01.PrintRune('\\')
-			} else if i == y-1 && j == x-1 {
-				z01.PrintRune('/')
-			} else if i == 0 || i == y-1 {
-				z01.PrintRune('*')
-			} else if j == 0 || j == x-1 {
+	if x <= 0 || y <= 0 {
+		return
+	}
+
+	// First line
+	for i := 1; i <= x; i++ {
+		if i == 1 {
+			z01.PrintRune('/')
+		} else if i == x {
+			z01.PrintRune('\\')
+		} else {
+			z01.PrintRune('*')
+		}
+	}
+	z01.PrintRune('\n')
+
+	// Second line
+	for j := 1; j <= y-2; j++ {
+		for i := 1; i <= x; i++ {
+			if i == 1 || i == x {
 				z01.PrintRune('*')
 			} else {
 				z01.PrintRune(' ')
@@ -25,10 +30,19 @@ func QuadB(x, y int) {
 		}
 		z01.PrintRune('\n')
 	}
-}
 
-func main() {
-	QuadB(5,3)
-	QuadB(5,1)
-	QuadB(1,1)
+	// Last line
+	if y > 1 {
+		for i := 1; i <= x; i++ {
+			if i == 1 {
+				z01.PrintRune('\\')
+			} else if i == x {
+				z01.PrintRune('/')
+			} else {
+				z01.PrintRune('*')
+			}
+		}
+		z01.PrintRune('\n')
+
+	}
 }
